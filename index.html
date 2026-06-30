@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Souvik Maity - B.Tech CSE Student & Full-Stack Developer">
+    <title>Souvik Maity | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           VARIABLES & RESETS 
+           ========================================= */
+        :root {
+            --bg-dark: #0a0a0f;
+            --neon-blue: #00f2fe;
+            --neon-cyan: #4facfe;
+            --neon-purple: #667eea;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --font-heading: 'Space Grotesk', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .w-100 { width: 100%; }
+        .mt-2 { margin-top: 1.5rem; }
+
+        /* =========================================
+           PARTICLES & CURSOR
+           ========================================= */
+        #particles {
+            position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: -1; pointer-events: none;
+        }
+
+        .cursor-glow {
+            position: fixed;
+            width: 30px; height: 30px;
+            border: 2px solid var(--neon-cyan);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.2s, height 0.2s, background 0.2s;
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        /* =========================================
+           NAVIGATION
+           ========================================= */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            padding: 1.5rem 0;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700;
+            color: var(--text-primary); text-decoration: none; cursor: pointer;
+        }
+        .logo span { color: var(--neon-cyan); }
+
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a {
+            color: var(--text-secondary); text-decoration: none;
+            font-weight: 500; transition: var(--transition); position: relative; cursor: pointer;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0;
+            width: 0%; height: 2px; background: var(--neon-cyan); transition: var(--transition);
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+        .hamburger { display: none; font-size: 1.5rem; cursor: pointer; color: var(--text-primary); }
+
+        /* =========================================
+           SPA SECTIONS LOGIC (Crucial for Single File)
+           ========================================= */
+        .page-section {
+            display: none; /* Hide all sections by default */
+            padding: 120px 20px 60px;
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        
+        .page-section.active {
+            display: block; /* Only show active section */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title { font-size: 2.5rem; text-align: center; margin-bottom: 3rem; }
+
+        /* =========================================
+           GLASSMORPHISM COMPONENTS
+           ========================================= */
+        .glass-card {
+            background: var(--glass-bg); backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border); border-radius: 20px;
+            padding: 2.5rem; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(79, 172, 254, 0.15);
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        #home.page-section {
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; max-width: 900px; margin: 0 auto;
+            padding-top: 100px;
+        }
+        #home:not(.active) { display: none; } /* Override flex when not active */
+
+        .profile-img{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    object-position:center;
+
+    border-radius:50%;
+
+    display:block;
+    margin:0 auto 30px;
+
+    border:4px solid #4facfe;
+
+    background:#111;
+
+    box-shadow:
+        0 0 20px rgba(79,172,254,.8),
+        0 0 40px rgba(102,126,234,.6),
+        0 0 80px rgba(0,242,254,.3);
+
+    transition:all .4s ease;
+}
+
+.profile-img:hover{
+    transform:scale(1.05) rotate(2deg);
+
+    box-shadow:
+        0 0 30px #4facfe,
+        0 0 60px #667eea,
+        0 0 100px #00f2fe;
+}
+
+        /* =========================================
+           BUTTONS & ICONS
+           ========================================= */
+        .cta-buttons { display: flex; gap: 1rem; justify-content: center; margin-bottom: 2rem;}
+        .btn {
+            padding: 0.8rem 2rem; border-radius: 30px; font-weight: 600;
+            text-decoration: none; transition: var(--transition); cursor: pointer;
+            font-family: var(--font-body); display: inline-block; text-align: center;
+        }
+        .btn-primary { background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple)); color: #fff; border: none; }
+        .btn-primary:hover { box-shadow: 0 0 20px rgba(79, 172, 254, 0.5); transform: translateY(-2px); }
+        .btn-outline { background: transparent; color: var(--neon-cyan); border: 2px solid var(--neon-cyan); }
+        .btn-outline:hover { background: rgba(79, 172, 254, 0.1); transform: translateY(-2px); }
+        .btn-sm { padding: 0.5rem 1rem; font-size: 0.9rem; }
+
+        .social-icons { display: flex; justify-content: center; gap: 1.5rem; }
+        .social-icons a { color: var(--text-secondary); font-size: 1.5rem; transition: var(--transition); }
+        .social-icons a:hover { color: var(--neon-cyan); transform: translateY(-3px) scale(1.1); }
+
+        /* =========================================
+           ABOUT PAGE
+           ========================================= */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .skill-bar { margin-bottom: 1.2rem; }
+        .skill-info { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 500; }
+        .progress-bg { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 4px; overflow: hidden; }
+        .progress { height: 100%; background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple)); width: 0; transition: width 1.5s ease-in-out; }
+        .timeline li { margin-bottom: 1rem; list-style: none; border-left: 2px solid var(--neon-cyan); padding-left: 1rem; }
+        .timeline h4 { color: var(--neon-cyan); }
+
+        /* =========================================
+           PROJECTS PAGE
+           ========================================= */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .project-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+        .project-img { width: 100%; height: 200px; overflow: hidden; }
+        .project-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .project-card:hover .project-img img { transform: scale(1.1); }
+        .project-content { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .project-content p { color: var(--text-secondary); margin: 1rem 0; font-size: 0.95rem; flex-grow: 1; }
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .badge { background: rgba(102, 126, 234, 0.2); color: var(--neon-cyan); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; border: 1px solid rgba(102, 126, 234, 0.3); }
+        .project-links { display: flex; gap: 1rem; }
+        .project-links .btn { flex: 1; }
+
+        /* =========================================
+           CERTIFICATIONS PAGE
+           ========================================= */
+        .cert-card { text-align: center; }
+        .cert-icon { font-size: 3rem; color: var(--neon-purple); margin-bottom: 1rem; }
+        .cert-card .org { color: var(--neon-cyan); font-weight: 500; margin-top: 0.5rem; }
+        .cert-card .date { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.5rem; }
+
+        /* =========================================
+           CONTACT PAGE & FORMS
+           ========================================= */
+        .input-group { margin-bottom: 1.5rem; }
+        .input-group input, .input-group textarea {
+            width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border); border-radius: 10px;
+            color: var(--text-primary); font-family: var(--font-body); transition: var(--transition);
+        }
+        .input-group input:focus, .input-group textarea:focus { outline: none; border-color: var(--neon-cyan); background: rgba(255, 255, 255, 0.1); }
+
+        /* =========================================
+           ANIMATIONS & RESPONSIVE
+           ========================================= */
+        .floating { animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+
+        @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } .hero-content h1 { font-size: 2.5rem; } }
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-links {
+                position: fixed; top: 70px; right: -100%; width: 100%; height: 100vh;
+                background: rgba(10, 10, 15, 0.95); backdrop-filter: blur(10px);
+                flex-direction: column; align-items: center; padding-top: 2rem; transition: var(--transition);
+            }
+            .nav-links.active { right: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor-glow"></div>
+    <canvas id="particles"></canvas>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo nav-link">SM<span>.</span></a>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#certifications" class="nav-link">Certifications</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        
+        <section id="home" class="page-section active">
+            <div class="hero-content glass-card" style="background: transparent; border: none; box-shadow: none;">
+                <div class="profile-container">
+                     <img src="dp.jpeg"
+         alt="Souvik Maity"
+         class="profile-img floating">
+                </div>
+                <h1>Hi, I'm <span class="gradient-text">Souvik Maity</span></h1>
+                <h2 class="typing-container"><span class="typing-text"></span><span class="cursor">|</span></h2>
+                <p>B.Tech Computer Science Engineering student specializing in building exceptional digital experiences. Focused on clean code and modern web technologies.</p>
+                <div class="cta-buttons">
+                    <a href="CV_SOUVIK.pdf" download class="btn btn-primary ripple">Download Resume</a>
+                    <a href="#contact" class="btn btn-outline ripple nav-link">Hire Me</a>
+                </div>
+                <div class="social-icons">
+                    <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/souvik-maity-006a812b2/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="mailto:maitysouvik011@gmail.com"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="page-section">
+            <div class="container">
+                <h2 class="section-title gradient-text">About Me</h2>
+                <div class="about-grid">
+                    <div class="glass-card">
+                        <h3>INTRODUCTION</h3>
+                        <p>Hi, I'm **Souvik Maity**, a Computer Science and Engineering (CSE) student at JIS University with a strong passion for software development, artificial intelligence, and modern web technologies. I enjoy building practical, user-focused applications that solve real-world problems while continuously expanding my technical skills.
+
+I have developed projects ranging from AI-powered note-sharing platforms to full-stack e-commerce websites using HTML, CSS, JavaScript, Python, Flask, SQL, and Node.js. Through these projects, I have gained hands-on experience in frontend and backend development, database management, and creating intuitive user interfaces.
+
+Beyond academics, I actively explore emerging technologies, participate in internships, and continuously work on personal projects to strengthen my knowledge and stay up to date with industry trends. I believe in learning by building, embracing challenges, and constantly improving with every project.
+
+My goal is to become a skilled software engineer who develops innovative, scalable, and impactful solutions that make a difference.
+.</p>
+                        
+                        <h3 class="mt-2">Education & Experience</h3>
+                        <ul class="timeline mt-2">
+                            <li>
+                                <h4>Google AI ML Intern</h4>
+                                <p>Google for developers & Eduskill </p>
+                            </li>
+                            <li>
+                                <h4>Python Full Stack Intern</h4>
+                                <p>Eduskill | Dec 2025 - Mar 2026</p>
+                            </li>
+                            <li>
+                                <h4>B.Tech Computer Science</h4>
+                                <p>JIS University | 2025 - 2029</p>
+                            </li>
+                            <li>
+                                <h4>Higher Secondary</h4>
+                                <p>NNV | 2025</p>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="glass-card">
+                        <h3>Technical Skills</h3>
+                        <div class="skills-wrapper mt-2">
+                            <div class="skill-bar">
+                                <div class="skill-info"><span>Python</span><span>90%</span></div>
+                                <div class="progress-bg"><div class="progress" style="width: 90%;"></div></div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-info"><span>HTML & CSS</span><span>95%</span></div>
+                                <div class="progress-bg"><div class="progress" style="width: 95%;"></div></div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-info"><span>JavaScript</span><span>85%</span></div>
+                                <div class="progress-bg"><div class="progress" style="width: 85%;"></div></div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-info"><span>SQL</span><span>80%</span></div>
+                                <div class="progress-bg"><div class="progress" style="width: 80%;"></div></div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-info"><span>C</span><span>75%</span></div>
+                                <div class="progress-bg"><div class="progress" style="width: 75%;"></div></div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-info"><span>Git & GitHub</span><span>85%</span></div>
+                                <div class="progress-bg"><div class="progress" style="width: 85%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="page-section">
+            <div class="container">
+                <h2 class="section-title gradient-text">My Projects</h2>
+                <div class="projects-grid">
+                    
+                    <div class="glass-card project-card tilt-effect">
+                        <div class="project-img">
+                            <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="NOTE VERSE">
+                        </div>
+                        <div class="project-content">
+                            <h3>NOTE VERSE</h3>
+                            <p>AI-powered note-sharing platform with authentication, file uploads, SQL database, search functionality, and user management.</p>
+                            <div class="tech-stack">
+                                <span class="badge">Python</span>
+                                <span class="badge">Flask</span>
+                                <span class="badge">SQLite</span>
+                                <span class="badge">JavaScript</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="btn btn-outline btn-sm"><i class="fab fa-github"></i> Code</a>
+                                <a href="#" class="btn btn-primary btn-sm"><i class="fas fa-external-link-alt"></i> Live</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card project-card tilt-effect">
+                        <div class="project-img">
+                            <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kelna Electronics">
+                        </div>
+                        <div class="project-content">
+                            <h3>Kelna Electronics</h3>
+                            <p>Modern electronics e-commerce website with shopping cart, product filtering, secure checkout, user accounts, and admin dashboard.</p>
+                            <div class="tech-stack">
+                                <span class="badge">HTML/CSS</span>
+                                <span class="badge">JavaScript</span>
+                                <span class="badge">Python</span>
+                                <span class="badge">SQL</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="btn btn-outline btn-sm"><i class="fab fa-github"></i> Code</a>
+                                <a href="#" class="btn btn-primary btn-sm"><i class="fas fa-external-link-alt"></i> Live</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="certifications" class="page-section">
+            <div class="container">
+                <h2 class="section-title gradient-text">Certifications</h2>
+                <div class="projects-grid">
+                    
+                    <div class="glass-card cert-card">
+                        <i class="fas fa-award cert-icon"></i>
+                        <h3>Advanced Engineering Mathematics (Elite)</h3>
+                        <p class="org">NPTEL</p>
+                        <p class="date">Issued: 2026</p>
+                        <button class="btn btn-outline btn-sm w-100">View Credential</button>
+                    </div>
+
+                    <div class="glass-card cert-card">
+                        <i class="fas fa-code cert-icon"></i>
+                        <h3>Google AI ML Internship (10 Weeks)</h3>
+                        <p class="org">Google for developers & Eduskill</p>
+                        <p class="date">Issued: 2026</p>
+                        <button class="btn btn-outline btn-sm w-100">View Credential</button>
+                    </div>
+
+                    <div class="glass-card cert-card">
+                        <i class="fas fa-laptop-code cert-icon"></i>
+                        <h3>Python Full Stack Development (10 Weeks)</h3>
+                        <p class="org">Eduskill</p>
+                        <p class="date">Issued: March 2026</p>
+                        <button class="btn btn-outline btn-sm w-100">View Credential</button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page-section">
+            <div class="container">
+                <h2 class="section-title gradient-text">Get In Touch</h2>
+                <div class="about-grid">
+                    
+                    <div class="glass-card">
+                        <h4>Contact Information</h4>
+                        <div class="contact-info mt-2">
+                            <p style="margin-bottom: 10px;"><i class="fas fa-envelope" style="color: var(--neon-cyan); margin-right: 10px;"></i> maitysouvik011@gmail.com</p>
+                            <p style="margin-bottom: 10px;"><i class="fas fa-phone" style="color: var(--neon-cyan); margin-right: 10px;"></i> +91 93391 3****</p>
+                            <p style="margin-bottom: 10px;"><i class="fas fa-map-marker-alt" style="color: var(--neon-cyan); margin-right: 10px;"></i> Sodepur, Kolkata, West Bengal</p>
+                        </div>
+                        <div class="social-icons mt-2" style="justify-content: flex-start;">
+                            <a href="#"><i class="fab fa-github"></i></a>
+                            <a href="https://www.linkedin.com/in/souvik-maity-006a812b2/"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                        <div class="map-container mt-2">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14725.138407425102!2d88.3705051!3d22.6804561!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f899a66d03f0b9%3A0xc3163158c5f59c11!2sSodepur%2C%20Kolkata%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="200" style="border:0; border-radius:10px;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3>Send a Message</h3>
+                        <form class="contact-form mt-2">
+                            <div class="input-group">
+                                <input type="text" placeholder="Name" required>
+                            </div>
+                            <div class="input-group">
+                                <input type="email" placeholder="Email" required>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" placeholder="Subject" required>
+                            </div>
+                            <div class="input-group">
+                                <textarea rows="5" placeholder="Message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary ripple w-100">Send Message</button>
+                        </form>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // =========================================
+        // SINGLE PAGE APPLICATION (SPA) ROUTING
+        // =========================================
+        const navLinksArr = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.page-section');
+
+        navLinksArr.forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Ignore links that aren't page anchors
+                if (!this.getAttribute('href').startsWith('#')) return;
+                
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                
+                // Hide all sections
+                sections.forEach(sec => sec.classList.remove('active'));
+                
+                // Remove active class from all nav links
+                document.querySelectorAll('.nav-link').forEach(nav => nav.classList.remove('active'));
+                
+                // Show target section and highlight active link
+                document.getElementById(targetId).classList.add('active');
+                
+                // Highlight all links pointing to this section (e.g., logo and nav menu item)
+                document.querySelectorAll(`.nav-link[href="#${targetId}"]`).forEach(activeLink => {
+                    activeLink.classList.add('active');
+                });
+
+                // Close mobile menu if open
+                if (window.innerWidth <= 768) {
+                    document.querySelector('.nav-links').classList.remove('active');
+                    document.querySelector('.hamburger i').classList.remove('fa-times');
+                    document.querySelector('.hamburger i').classList.add('fa-bars');
+                }
+                
+                // Scroll to top of the page
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // =========================================
+        // CUSTOM CURSOR GLOW
+        // =========================================
+        const cursor = document.querySelector('.cursor-glow');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        document.addEventListener('mousedown', () => cursor.style.transform = 'translate(-50%, -50%) scale(0.8)');
+        document.addEventListener('mouseup', () => cursor.style.transform = 'translate(-50%, -50%) scale(1)');
+
+        // =========================================
+        // MOBILE NAVIGATION
+        // =========================================
+        const hamburger = document.querySelector('.hamburger');
+        const navLinksContainer = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinksContainer.classList.toggle('active');
+            const icon = hamburger.querySelector('i');
+            if(navLinksContainer.classList.contains('active')){
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // =========================================
+        // TYPING ANIMATION (Hero Section)
+        // =========================================
+        const typingText = document.querySelector('.typing-text');
+        if (typingText) {
+            const roles = ["Software Developer", "Python Developer", "Full Stack Web Developer"];
+            let roleIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function typeEffect() {
+                const currentRole = roles[roleIndex];
+                
+                if (isDeleting) {
+                    typingText.textContent = currentRole.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typingText.textContent = currentRole.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let typeSpeed = isDeleting ? 50 : 100;
+
+                if (!isDeleting && charIndex === currentRole.length) {
+                    typeSpeed = 2000;
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    typeSpeed = 500;
+                }
+
+                setTimeout(typeEffect, typeSpeed);
+            }
+            setTimeout(typeEffect, 1000);
+        }
+
+        // =========================================
+        // VANILLA JS PARTICLES ENGINE
+        // =========================================
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray = [];
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                const colors = ['rgba(0, 242, 254, 0.5)', 'rgba(79, 172, 254, 0.5)', 'rgba(102, 126, 234, 0.5)'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                else if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                else if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            const numberOfParticles = (canvas.width * canvas.height) / 9000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        });
+
+        // =========================================
+        // CARD TILT EFFECT
+        // =========================================
+        const cards = document.querySelectorAll('.tilt-effect');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -5;
+                const rotateY = ((x - centerX) / centerX) * 5;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`;
+            });
+        });
+    </script>
+</body>
+</html>
